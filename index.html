@@ -3,204 +3,94 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0b0e14" />
-  <title>FRAME — Daily Gym &amp; Upper-Body Bulking Planner</title>
+  <meta name="theme-color" content="#f5f4ef" />
+  <title>FRAME — Daily Gym Sheet</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="app-shell">
-    <!-- Top Header -->
-    <header class="topbar">
-      <div class="brand">
-        <div class="brand-mark" aria-hidden="true">F</div>
-        <div>
-          <h1 class="brand-title">FRAME</h1>
-          <p class="brand-sub">6'0" Upper-Body &amp; Arms Bulking Planner</p>
-        </div>
+  <div class="page">
+    <!-- Editorial Masthead -->
+    <header class="masthead">
+      <div class="masthead-left">
+        <span class="wordmark">FRAME</span>
+        <span class="masthead-meta">6'0" · 83 KG · UPPER &amp; ARMS</span>
       </div>
-
-      <div class="topbar-actions">
-        <div class="streak-pill" id="streak-pill" title="Consecutive training weeks/days completed">
-          <span class="streak-dot" aria-hidden="true"></span>
-          <span id="streak-label">0 workouts logged</span>
-        </div>
-        <button type="button" class="btn btn-ghost" id="btn-week-overview" aria-haspopup="dialog">
-          Week Split
-        </button>
-        <button type="button" class="btn btn-ghost" id="btn-settings" aria-haspopup="dialog" title="Schedule &amp; Backup">
-          Settings
-        </button>
-      </div>
+      <nav class="masthead-nav" aria-label="Utility actions">
+        <button type="button" class="text-action" id="btn-week-overview">Full Week</button>
+        <button type="button" class="text-action" id="btn-settings">Edit Days</button>
+        <button type="button" class="text-action" id="btn-reset-day">Clear Day</button>
+      </nav>
     </header>
 
-    <!-- 7-Day Selector Strip -->
-    <nav class="week-strip" aria-label="Weekly schedule">
-      <div class="week-strip-grid" id="week-strip-grid"></div>
+    <!-- 7-Day Minimal Rule Tabs -->
+    <nav class="week-nav" aria-label="Days of the week">
+      <div class="week-grid" id="week-strip-grid"></div>
     </nav>
 
-    <!-- Main Layout: Today's Workout + Daily Bulking Fuel Sidebar -->
-    <main class="main-grid">
-      <!-- Left/Main Column: Selected Day Workout -->
-      <section class="workout-column" aria-live="polite">
-        <div class="hero-card" id="day-hero">
-          <div class="hero-top">
-            <div>
-              <div class="hero-eyebrow-row">
-                <span class="badge badge-accent" id="hero-day-badge">TODAY</span>
-                <span class="hero-date" id="hero-date-label"></span>
-              </div>
-              <h2 class="hero-title" id="hero-workout-title">Loading workout...</h2>
-              <p class="hero-subtitle" id="hero-workout-subtitle"></p>
-            </div>
-            <div class="progress-ring-wrap" aria-label="Workout completion">
-              <svg class="progress-ring" width="76" height="76" viewBox="0 0 76 76">
-                <circle class="ring-bg" cx="38" cy="38" r="32"></circle>
-                <circle class="ring-fg" id="progress-ring-circle" cx="38" cy="38" r="32"></circle>
-              </svg>
-              <div class="ring-text">
-                <span id="ring-percent">0%</span>
-                <small id="ring-sets">0/0 sets</small>
-              </div>
-            </div>
-          </div>
-
-          <div class="hero-meta-row" id="hero-meta-row"></div>
+    <!-- Main Single-Column Editorial Sheet -->
+    <main>
+      <section class="day-header" aria-live="polite">
+        <div class="day-header-main">
+          <p class="day-kicker" id="hero-kicker">TODAY</p>
+          <h1 class="day-title" id="hero-workout-title">Loading…</h1>
+          <p class="day-subtitle" id="hero-workout-subtitle"></p>
+          <div class="day-meta-line" id="hero-meta-row"></div>
         </div>
-
-        <!-- Exercise Cards Container -->
-        <div class="exercise-list" id="exercise-list"></div>
-
-        <!-- Rest Day View Container (hidden on workout days) -->
-        <div class="rest-day-card hidden" id="rest-day-card"></div>
-
-        <!-- Workout Footer Actions -->
-        <div class="workout-footer hidden" id="workout-footer">
-          <div class="workout-footer-info">
-            <strong id="footer-status-title">Session in progress</strong>
-            <p id="footer-status-sub">Log your sets and hit finish when done to save your session.</p>
-          </div>
-          <div class="workout-footer-actions">
-            <button type="button" class="btn btn-ghost" id="btn-reset-day">Clear Today</button>
-            <button type="button" class="btn btn-primary" id="btn-finish-workout">Finish Workout</button>
-          </div>
+        <div class="day-counter">
+          <div class="counter-value" id="counter-value">0/0</div>
+          <div class="counter-label" id="counter-label">EXERCISES</div>
+        </div>
+        <div class="progress-rule" aria-hidden="true">
+          <div class="progress-rule-fill" id="progress-rule-fill"></div>
         </div>
       </section>
 
-      <!-- Right Column: Lean Bulk Daily Reminders -->
-      <aside class="sidebar-column" aria-label="Daily bulking reminders">
-        <!-- Daily Fuel Card -->
-        <section class="panel">
-          <div class="panel-header">
-            <div>
-              <h3 class="panel-title">Today's Lean Bulk Checklist</h3>
-              <p class="panel-sub">Target: +250–350 kcal surplus (83 kg frame)</p>
-            </div>
-            <span class="badge badge-outline" id="protein-badge">0 / 160g</span>
-          </div>
+      <!-- Exercise Rows -->
+      <section class="sheet-section" id="workout-section">
+        <div class="sheet-columns-head" aria-hidden="true">
+          <span>Done</span>
+          <span>Exercise &amp; Alternatives</span>
+          <span>Sets × Reps</span>
+          <span>Rest</span>
+        </div>
+        <div class="exercise-rows" id="exercise-list"></div>
+      </section>
 
-          <div class="protein-box">
-            <div class="protein-bar-header">
-              <span>Protein Goal</span>
-              <strong id="protein-display">0 g / 160 g</strong>
-            </div>
-            <div class="meter-track" role="progressbar" aria-valuemin="0" aria-valuemax="160" aria-valuenow="0" id="protein-progressbar">
-              <div class="meter-fill" id="protein-meter-fill"></div>
-            </div>
-            <div class="quick-add-row">
-              <button type="button" class="chip-btn" data-protein="25">+25g Shake/Eggs</button>
-              <button type="button" class="chip-btn" data-protein="40">+40g Meal</button>
-              <button type="button" class="chip-btn chip-muted" data-protein="-25">-25g</button>
-            </div>
-          </div>
-
-          <div class="habit-list" id="habit-list">
-            <label class="habit-item">
-              <input type="checkbox" data-habit="surplus" />
-              <span class="habit-check" aria-hidden="true"></span>
-              <span>
-                <strong>Calorie Surplus</strong>
-                <small>Ate slightly above maintenance (+250–350 kcal)</small>
-              </span>
-            </label>
-            <label class="habit-item">
-              <input type="checkbox" data-habit="creatine" />
-              <span class="habit-check" aria-hidden="true"></span>
-              <span>
-                <strong>Creatine 5g + Hydration</strong>
-                <small>Daily 5g monohydrate &amp; 3L+ water</small>
-              </span>
-            </label>
-            <label class="habit-item">
-              <input type="checkbox" data-habit="sleep" />
-              <span class="habit-check" aria-hidden="true"></span>
-              <span>
-                <strong>Sleep 7–9 Hours</strong>
-                <small>Muscle recovery &amp; growth window</small>
-              </span>
-            </label>
-          </div>
-        </section>
-
-        <!-- Weight Tracker Card -->
-        <section class="panel">
-          <div class="panel-header">
-            <div>
-              <h3 class="panel-title">Lean Bulk Scale</h3>
-              <p class="panel-sub">Aim: +0.25 to +0.4 kg per week</p>
-            </div>
-            <span class="badge badge-sky" id="latest-weight-badge">83.0 kg</span>
-          </div>
-
-          <form class="weight-form" id="weight-form">
-            <label class="sr-only" for="weight-input">Log body weight in kg</label>
-            <input type="number" id="weight-input" step="0.1" min="40" max="200" placeholder="83.2" required />
-            <button type="button" class="btn btn-secondary" id="btn-log-weight">Log kg</button>
-          </form>
-
-          <div class="sparkline-wrap" id="sparkline-wrap">
-            <svg id="weight-sparkline" viewBox="0 0 280 76" preserveAspectRatio="none" aria-label="Body weight trend"></svg>
-            <div class="sparkline-caption" id="sparkline-caption">Start logging morning weigh-ins to track your lean bulk pace.</div>
-          </div>
-        </section>
-
-        <!-- Frame / Shirt-Fit Tip Card -->
-        <section class="panel panel-highlight">
-          <div class="panel-header">
-            <h3 class="panel-title">Tall-Frame Coach Tip</h3>
-          </div>
-          <p class="coach-tip-text" id="coach-tip-text"></p>
-          <button type="button" class="link-btn" id="btn-next-tip">Next tip →</button>
-        </section>
-      </aside>
+      <!-- Rest Day Section -->
+      <section class="rest-sheet hidden" id="rest-day-card"></section>
     </main>
+
+    <!-- Quiet Single-Line Footer Reminder -->
+    <footer class="sheet-footer">
+      <span><strong>Lean Bulk Baseline:</strong> ~160g protein/day · +250–350 kcal surplus · Add +2–2.5 kg once you hit top reps cleanly.</span>
+    </footer>
   </div>
 
-  <!-- Floating Rest Timer Bar -->
+  <!-- Minimal Rest Timer Bar -->
   <div class="timer-bar hidden" id="timer-bar" role="status" aria-live="polite">
-    <div class="timer-info">
-      <span class="timer-label">REST TIMER</span>
+    <div class="timer-left">
+      <span class="timer-tag">REST</span>
       <strong class="timer-clock" id="timer-clock">01:30</strong>
-      <span class="timer-ex-name" id="timer-ex-name">Between sets</span>
+      <span class="timer-name" id="timer-ex-name"></span>
     </div>
-    <div class="timer-actions">
-      <button type="button" class="chip-btn" id="btn-timer-add">+15s</button>
-      <button type="button" class="chip-btn" id="btn-timer-toggle">Pause</button>
-      <button type="button" class="chip-btn chip-muted" id="btn-timer-stop">Dismiss</button>
+    <div class="timer-controls">
+      <button type="button" class="timer-btn" id="btn-timer-add">+15s</button>
+      <button type="button" class="timer-btn" id="btn-timer-toggle">Pause</button>
+      <button type="button" class="timer-btn" id="btn-timer-stop">Close</button>
     </div>
   </div>
 
-  <!-- Modal Backdrop -->
+  <!-- Minimal Modal -->
   <div class="modal-backdrop hidden" id="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h2 id="modal-title">Modal</h2>
-        <button type="button" class="icon-btn" id="btn-close-modal" aria-label="Close modal">✕</button>
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h2 id="modal-title">Split</h2>
+        <button type="button" class="text-action" id="btn-close-modal" aria-label="Close">Close ×</button>
       </div>
       <div class="modal-body" id="modal-body"></div>
     </div>
   </div>
 
-  <!-- Toast Notification -->
   <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
 
   <script defer src="data.js"></script>
