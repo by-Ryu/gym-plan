@@ -10,6 +10,30 @@ html {
   --ink-3: #837f78;
   --rule: #d5d2c9;
   --accent: #d92b1c;
+  --hover-fill: rgba(17, 17, 17, 0.035);
+  --hover-square: rgba(17, 17, 17, 0.08);
+  --modal-shade: rgba(17, 17, 17, 0.45);
+  --timer-bg: #111111;
+  --timer-fg: #ffffff;
+  --timer-muted: #c7c4bc;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --paper: #171816;
+  --surface: #20211e;
+  --ink: #f1f0ea;
+  --ink-2: #c5c2ba;
+  --ink-3: #96938a;
+  --rule: #3a3b36;
+  --accent: #ff6657;
+  --hover-fill: rgba(255, 255, 255, 0.055);
+  --hover-square: rgba(255, 255, 255, 0.1);
+  --modal-shade: rgba(0, 0, 0, 0.68);
+  --timer-bg: #f1f0ea;
+  --timer-fg: #171816;
+  --timer-muted: #4b4944;
+  color-scheme: dark;
 }
 
 *,
@@ -27,6 +51,7 @@ body {
   font-family: "Helvetica Neue", Helvetica, "Inter", Arial, sans-serif;
   line-height: 1.45;
   -webkit-font-smoothing: antialiased;
+  transition: background-color 0.18s ease, color 0.18s ease;
 }
 
 button,
@@ -89,6 +114,17 @@ button {
   gap: 18px;
 }
 
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.theme-toggle-icon {
+  font-size: 1rem;
+  line-height: 1;
+}
+
 .text-action {
   font-size: 0.82rem;
   font-weight: 600;
@@ -129,7 +165,7 @@ button {
 }
 
 .day-tab:hover {
-  background-color: rgba(17, 17, 17, 0.035);
+  background-color: var(--hover-fill);
 }
 
 .day-tab.is-selected {
@@ -458,7 +494,7 @@ button {
 }
 
 .set-sq:hover {
-  background-color: rgba(17, 17, 17, 0.08);
+  background-color: var(--hover-square);
 }
 
 .set-sq.is-done {
@@ -557,8 +593,8 @@ button {
   bottom: 18px;
   transform: translateX(-50%);
   width: min(520px, calc(100vw - 24px));
-  background: var(--ink);
-  color: var(--surface);
+  background: var(--timer-bg);
+  color: var(--timer-fg);
   padding: 12px 16px;
   display: flex;
   align-items: center;
@@ -589,7 +625,7 @@ button {
 
 .timer-name {
   font-size: 0.8rem;
-  color: #c7c4bc;
+  color: var(--timer-muted);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -604,19 +640,19 @@ button {
 .timer-btn {
   font-size: 0.78rem;
   font-weight: 700;
-  color: var(--surface);
+  color: var(--timer-fg);
   border-bottom: 1px solid rgba(255, 255, 255, 0.35);
 }
 
 .timer-btn:hover {
-  border-bottom-color: var(--surface);
+  border-bottom-color: var(--timer-fg);
 }
 
 /* Modal */
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(17, 17, 17, 0.45);
+  background: var(--modal-shade);
   display: grid;
   place-items: center;
   padding: 16px;

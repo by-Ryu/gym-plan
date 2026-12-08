@@ -70,7 +70,8 @@
     return {
       schedule: { ...DATA.DEFAULT_SCHEDULE },
       preferredVariant: {},
-      dailyLogs: {}
+      dailyLogs: {},
+      theme: window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"
     };
   }
 
@@ -84,7 +85,8 @@
       return {
         schedule: { ...fallback.schedule, ...(parsed.schedule || {}) },
         preferredVariant: parsed.preferredVariant || {},
-        dailyLogs: parsed.dailyLogs || {}
+        dailyLogs: parsed.dailyLogs || {},
+        theme: parsed.theme === "dark" || parsed.theme === "light" ? parsed.theme : fallback.theme
       };
     } catch (_err) {
       return fallback;
@@ -129,6 +131,7 @@
     btnResetDay: document.getElementById("btn-reset-day"),
     btnWeekOverview: document.getElementById("btn-week-overview"),
     btnSettings: document.getElementById("btn-settings"),
+    btnTheme: document.getElementById("btn-theme"),
     timerBar: document.getElementById("timer-bar"),
     timerClock: document.getElementById("timer-clock"),
     timerExName: document.getElementById("timer-ex-name"),
@@ -611,6 +614,17 @@
   }
 
   // --- Events ---
+  function applyTheme(theme) {
+    const isDark = theme === "dark";
+    document.documentElement.dataset.theme = isDark ? "dark" : "light";
+    el.btnTheme.setAttribute("aria-pressed", String(isDark));
+    el.btnTheme.querySelector(".theme-toggle-label").textContent = isDark ? "Light Mode" : "Night Mode";
+    el.btnTheme.querySelector(".theme-toggle-icon").textContent = isDark ? "☀" : "◐";
+    el.btnTheme.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to night mode");
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+    if (themeColor) themeColor.setAttribute("content", isDark ? "#171816" : "#f5f4ef");
+  }
+
   function bindEvents() {
     el.btnResetDay.addEventListener("click", () => {
       const info = getDayInfo(selectedWeekdayKey);
@@ -623,6 +637,11 @@
 
     el.btnWeekOverview.addEventListener("click", openWeekModal);
     el.btnSettings.addEventListener("click", openEditDaysModal);
+    el.btnTheme.addEventListener("click", () => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      saveState();
+      applyTheme(state.theme);
+    });
     el.btnCloseModal.addEventListener("click", closeModal);
     el.modalBackdrop.addEventListener("click", (e) => {
       if (e.target === el.modalBackdrop) closeModal();
@@ -658,5 +677,6 @@
   }
 
   bindEvents();
+  applyTheme(state.theme);
   renderAll();
 })();
